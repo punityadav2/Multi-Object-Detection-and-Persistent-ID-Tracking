@@ -1,0 +1,208 @@
+# 📄 Product Requirements Document (PRD)
+
+## 📌 Project Title
+
+**Multi-Object Detection and Persistent ID Tracking in Public Sports/Event Footage**
+
+---
+
+## 🎯 Objective
+
+Develop a computer vision pipeline that can:
+
+* Detect multiple subjects (players) in a sports video
+* Assign **unique and persistent IDs** to each subject
+* Maintain identity across frames despite:
+
+  * Occlusion
+  * Motion blur
+  * Camera movement
+  * Similar appearance
+
+---
+
+## 📥 Input
+
+* Publicly available **international cricket video (30–60 seconds)**
+* Format: `.mp4`
+* Source: YouTube (link included in submission)
+
+---
+
+## 📤 Output
+
+* Annotated video (`.mp4`) containing:
+
+  * Bounding boxes around each detected subject
+  * Unique ID displayed per subject (e.g., ID: 1, ID: 2)
+* Optional:
+
+  * Sample annotated frames
+  * Logs or metrics
+
+---
+
+## ⚙️ System Overview
+
+### Pipeline Flow:
+
+1. **Video Ingestion**
+
+   * Load video using OpenCV
+   * Extract frames sequentially
+
+2. **Object Detection**
+
+   * Model: YOLOv8 (pretrained)
+   * Detect objects per frame
+   * Filter: `person` class
+
+3. **Multi-Object Tracking**
+
+   * Algorithm: ByteTrack
+   * Assign unique IDs
+   * Maintain ID consistency across frames
+
+4. **Annotation & Output**
+
+   * Draw bounding boxes
+   * Display ID labels
+   * Save processed video
+
+---
+
+## 🧠 Technical Stack
+
+| Component        | Tool/Library         |
+| ---------------- | -------------------- |
+| Detection        | YOLOv8 (Ultralytics) |
+| Tracking         | ByteTrack            |
+| Video Processing | OpenCV               |
+| Visualization    | Supervision          |
+| Backend          | PyTorch              |
+| Language         | Python               |
+
+---
+
+## 📁 Project Structure
+
+```
+multi_object_tracking/
+│
+├── data/
+│   ├── input/
+│   └── output/
+│
+├── src/
+│   ├── main.py
+│   ├── detector.py
+│   ├── tracker.py
+│   ├── utils.py
+│
+├── configs/
+│   └── config.py
+│
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## 🔑 Functional Requirements
+
+### 1. Object Detection
+
+* Detect all visible players in each frame
+* Confidence threshold filtering
+
+### 2. Tracking & ID Assignment
+
+* Assign unique ID per subject
+* Maintain ID consistency across frames
+* Handle:
+
+  * Occlusion
+  * Fast movement
+  * Similar appearance
+
+### 3. Output Generation
+
+* Annotated video with:
+
+  * Bounding boxes
+  * IDs
+
+---
+
+## 🚫 Non-Functional Requirements
+
+* Processing should be **efficient** (no heavy training)
+* Code should be **modular and readable**
+* Use **pretrained models only**
+* Ensure reproducibility
+
+---
+
+## 📊 Evaluation Criteria
+
+| Metric             | Description                  |
+| ------------------ | ---------------------------- |
+| ID Consistency     | Same subject retains same ID |
+| Detection Accuracy | Players correctly detected   |
+| Robustness         | Handles occlusion & motion   |
+| Visual Quality     | Clear annotations            |
+| Code Quality       | Clean, modular, structured   |
+
+---
+
+## ⚠️ Constraints
+
+* Time limit: **2–3 days**
+* No custom training
+* Must use **public video only**
+* Must include **video source link**
+
+---
+
+## 🚀 Optional Enhancements
+
+* Trajectory visualization (movement paths)
+* Frame skipping optimization
+* Re-identification (ReID) improvement
+* Performance metrics (FPS, tracking accuracy)
+
+---
+
+## ✅ Deliverables
+
+1. Source code (GitHub / ZIP)
+2. Input video link
+3. Output annotated video
+4. README (setup + execution steps)
+
+---
+
+## ⚡ Execution Plan (2–3 Days)
+
+### Day 1:
+
+* Setup environment
+* Load video
+* Implement YOLO detection
+
+### Day 2:
+
+* Integrate ByteTrack
+* Implement tracking + ID assignment
+
+### Day 3:
+
+* Add annotations
+* Generate output video
+* Prepare README & final submission
+
+---
+
+## 🔚 Final Summary
+
+This project implements a real-time computer vision pipeline using **YOLOv8 for detection** and **ByteTrack for tracking**, capable of assigning persistent IDs to multiple moving subjects in a sports video under real-world conditions.

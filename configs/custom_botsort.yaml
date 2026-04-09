@@ -1,0 +1,14 @@
+tracker_type: botsort
+track_high_thresh: 0.25
+track_low_thresh: 0.1
+new_track_thresh: 0.25
+track_buffer: 240        # 240 frames = ~8 seconds of memory at 30fps (player remembered even after long absence)
+match_thresh: 0.9        # Looser IoU matching so returning players re-associate more easily
+fuse_score: True
+
+# BoT-SORT specifics
+gmc_method: sparseOptFlow  # Camera motion compensation for panning shots
+proximity_thresh: 0.5
+appearance_thresh: 0.4     # Lowered: more lenient appearance matching = more likely to re-identify same player
+with_reid: True            # ENABLED: uses YOLO backbone features to recognize player appearance on re-entry
+model: auto                # Uses YOLO's own features — no separate download needed
